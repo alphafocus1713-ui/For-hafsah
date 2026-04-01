@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      background: radial-gradient(circle at center, #1a0000, #000000);
+      color: white;
+      text-align: center;
+      font-family: Arial;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    #flower {
+      font-size: 80px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      animation: pulse 1.5s infinite;
+    }
+
+    #flower:active {
+      transform: scale(1.2);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    #text {
+      margin-top: 30px;
+      font-size: 20px;
+      transition: opacity 0.3s;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="flower">🌹</div>
+<div id="text">Don’t touch this… unless you’re ready.</div>
+
+<audio id="clickSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+
+<script>
+  const messages = [
+    "Hafsah… you came into my life just like an angel.",
+    "Your beauty made me obsessed with you.",
+    "Your eyes made me yours forever.",
+    "Your soul made me realize that you are mine.",
+    "And you are the one I want to spend my whole life with.",
+    "Happy Birthday, meri jaan ❤️",
+    "So… one last thing 👀"
+  ];
+
+  let index = 0;
+
+  const text = document.getElementById("text");
+  const flower = document.getElementById("flower");
+
+  flower.onclick = function() {
+    document.getElementById("clickSound").play();
+
+    if (index < messages.length) {
+      text.style.opacity = 0;
+      setTimeout(() => {
+        text.innerText = messages[index];
+        text.style.opacity = 1;
+        index++;
+      }, 300);
+    } else {
+      finalAsk();
+    }
+  };
+
+  function finalAsk() {
+    text.innerHTML = `
+      Meri Jaan… will you marry me? ❤️<br><br>
+      <button onclick="yes()">Yes</button>
+      <button id="noBtn">No</button>
+    `;
+
+    const noBtn = document.getElementById("noBtn");
+
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+
+      const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+
+      if (distance < 120) {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+  }
+
+  function yes() {
+  text.innerHTML = `
+    I knew it, Hafsah 😌❤️<br><br>
+    But listen…<br><br>
+    I don’t just want moments with you…<br>
+    I want a lifetime.<br><br>
+    No matter what happens,<br>
+    I’m choosing you. Every single time.<br><br>
+    ❤️
+  `;
+
+  // extra hearts explosion
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.innerText = "❤️";
+      heart.style.position = "absolute";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = "100%";
+      heart.style.fontSize = "24px";
+
+      document.body.appendChild(heart);
+
+      let move = setInterval(() => {
+        heart.style.top = (heart.offsetTop - 3) + "px";
+        if (heart.offsetTop < 0) {
+          clearInterval(move);
+          heart.remove();
+        }
+      }, 20);
+    }, i * 100);
+  }
+}
+</script>
+
+</body>
+</html>
